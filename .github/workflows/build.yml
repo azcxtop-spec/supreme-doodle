@@ -5,7 +5,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -o thyron-gui-github.zip -d projekt
+      - name: Rozpakuj
+        run: |
+          ls -R
+          ZIP=$(find . -iname '*.zip' | head -n 1)
+          test -n "$ZIP" || { echo "Brak pliku zip w repo"; exit 1; }
+          unzip -o "$ZIP" -d projekt
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 21 }
       - uses: gradle/actions/setup-gradle@v4
