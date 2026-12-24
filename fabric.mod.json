@@ -1,0 +1,3 @@
+{"schemaVersion":1,"id":"thyrongui","version":"1.0.0","name":"Thyron GUI","environment":"client",
+"entrypoints":{"client":["pl.thyron.Thyron"]},
+"depends":{"fabricloader":">=0.16","minecraft":"1.21.4","fabric-api":"*"}}
